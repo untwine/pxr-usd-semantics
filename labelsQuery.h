@@ -1,27 +1,9 @@
 //
 // Copyright 2024 Pixar
 //
-// Licensed under the Apache License, Version 2.0 (the "Apache License")
-// with the following modification; you may not use this file except in
-// compliance with the Apache License and the following modification to it:
-// Section 6. Trademarks. is deleted and replaced with:
+// Licensed under the terms set forth in the LICENSE.txt file available at
+// https://openusd.org/license.
 //
-// 6. Trademarks. This License does not grant permission to use the trade
-//    names, trademarks, service marks, or product names of the Licensor
-//    and its affiliates, except as required to comply with Section 4(c) of
-//    the License and to reproduce the content of the NOTICE file.
-//
-// You may obtain a copy of the Apache License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the Apache License with the above modification is
-// distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-// KIND, either express or implied. See the Apache License for the specific
-// language governing permissions and limitations under the Apache License.
-//
-
 #ifndef PXR_USDSEMANTICS_LABELSQUERY_H
 #define PXR_USDSEMANTICS_LABELSQUERY_H
 
@@ -71,61 +53,75 @@ public:
     USDSEMANTICS_API UsdSemanticsLabelsQuery(const TfToken& taxonomy,
                                              const GfInterval& interval);
 
-    /// Compute the union of values for `semantics:labels:<taxonomy>` in the
-    /// specified interval directly applied to this prim.
+    /// Computes the values for `semantics:labels:<taxonomy>` directly applied 
+    /// to this prim. If this query's specified time is a time code, returns the
+    /// values at that time, otherwise, computes the union of values
+    /// for the interval.
     ///
-    /// The returned order is the determnistic ordering of `TfToken`.
+    /// The results are sorted as if by std::sort
     ///
     /// If no time samples are authored, the default and fallback values will
     /// be queried.
     ///
     /// \sa UsdSemanticsLabelsQuery::ComputeUniqueInheritedLabels
     USDSEMANTICS_API
-    VtTokenArray ComputeUniqueDirectLabels(const UsdPrim& prim);
+    VtTokenArray ComputeUniqueDirectLabels(const UsdPrim& prim) const;
 
-    /// Compute the union of values for `semantics:labels:<taxonomy>` in the
-    /// specified interval including any labels inherited from ancestors.
+    /// Computes the values for `semantics:labels:<taxonomy>` including any 
+    /// labels inherited from ancestors. If this query's specified time is a 
+    /// time code, returns the values at that time, otherwise, computes the 
+    /// union of values for the interval.
     ///
-    /// The returned order is the determnistic ordering of `TfToken`.
+    /// The results are sorted as if by std::sort
     ///
     /// If no time samples are authored, the default and fallback values of
     /// the prim and every ancestor will be queried.
     ///
     /// \sa UsdSemanticsLabelsQuery::ComputeUniqueDirectLabels
     USDSEMANTICS_API
-    VtTokenArray ComputeUniqueInheritedLabels(const UsdPrim& prim);
+    VtTokenArray ComputeUniqueInheritedLabels(const UsdPrim& prim) const;
 
     /// Return true if a label has been specified directly on this prim for
     /// this query's taxonomy and time
     ///
     /// \sa UsdSemanticsLabelsQuery::HasInheritedLabel
     USDSEMANTICS_API
-    bool HasDirectLabel(const UsdPrim& prim, const TfToken& label);
+    bool HasDirectLabel(const UsdPrim& prim, const TfToken& label) const;
 
     /// Return true if a label has been specified for a prim or its
     /// ancestors for this query's taxonomy and time
     ///
     /// \sa UsdSemanticsLabelsQuery::HasDirectLabel
     USDSEMANTICS_API
-    bool HasInheritedLabel(const UsdPrim& prim, const TfToken& label);
+    bool HasInheritedLabel(const UsdPrim& prim, const TfToken& label) const;
 
-    const std::variant<GfInterval, UsdTimeCode>& GetTime() const { 
+    /// Returns the time used by this query when computing a prim's labels.
+    const std::variant<GfInterval, UsdTimeCode>& GetTime() const & { 
         return _time; }
-    const TfToken& GetTaxonomy() const { return _taxonomy; }
+    
+    /// Returns the time used by this query when computing a prim's labels.
+    std::variant<GfInterval, UsdTimeCode> GetTime() && { 
+        return std::move(_time); }
+
+    /// Returns the taxonomy used by this query when computing a prim's labels.
+    const TfToken& GetTaxonomy() const & { return _taxonomy; }
+
+    /// Returns the taxonomy used by this query when computing a prim's labels.
+    TfToken GetTaxonomy() && { return std::move(_taxonomy); }
 
 private:
     // Return true if the prim has an entry in the cache
-    bool _PopulateLabels(const UsdPrim& prim);
+    bool _PopulateLabels(const UsdPrim& prim) const;
 
     // Return true if any of the prim's ancestors have an entry in the cache
-    bool _PopulateInheritedLabels(const UsdPrim& prim);
+    bool _PopulateInheritedLabels(const UsdPrim& prim) const;
 
     TfToken _taxonomy;
     std::variant<GfInterval, UsdTimeCode> _time;
 
-    std::shared_mutex _cachedLabelsMutex;
+    mutable std::shared_mutex _cachedLabelsMutex;
     using _UnorderedTokenSet = std::unordered_set<TfToken, TfHash>;
-    std::unordered_map<SdfPath, _UnorderedTokenSet, TfHash> _cachedLabels;
+    mutable std::unordered_map<SdfPath, _UnorderedTokenSet, TfHash> _cachedLabels;
 };
 
 PXR_NAMESPACE_CLOSE_SCOPE

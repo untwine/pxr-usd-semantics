@@ -1,4 +1,7 @@
-# Semantic Labeling
+\if ( PIXAR_MFB_BUILD )
+\mainpage UsdSemantics : Semantic Labeling for Model Hierarchy
+\endif
+
 While prims have a unique name and hierarchical identifier, it is sometimes
 useful to reason about the scene graph using a set of labels.
 
@@ -10,7 +13,7 @@ def Xform "OfficeBookshelf" (apiSchemas = ["SemanticsLabelsAPI:category"])
 ```
 
 ## Inheritance and Comparison to Primvars
-Semantic labels have hierarchical inhertiance semantics similar
+Semantic labels have hierarchical inheritance semantics similar
 to primvars. However, instead of descendants strictly overriding
 parents, labels may be accumulated.
 
@@ -33,9 +36,8 @@ The labels create two tiers of semantics: direct and inherited labels.
 * Direct labels
     * `/OfficeBookshelf` has direct labels `bookcase` and `furniture`
     * `/OfficeBookshelf/TopShelf` has a single direct label `shelf`
-    * `/OfficeBookshelf/TopShelf/Screw` has a single direct label `screw`
+    * `/OfficeBookshelf/TopShelf/Screw` has a direct labels `screw` and `hardware`
 * Inherited labels
-    * `/OfficeBookshelf` has direct labels `bookcase` and `furniture`
     * `/OfficeBookshelf/TopShelf` inherits `furniture` and
       `bookcase`, and adds its direct label `shelf`.
     * `/OfficeBookshelf/TopShelf/Screw` inherits `furniture`,
@@ -93,14 +95,15 @@ Labels may be queried at explicit time samples or over an interval
 any time samples explicitly authored in the range with the resolved value
 for `Start`. In the above example, over the interval `[50, 150]`, the `/Dog`'s
 computed set of states are `["walking", "running"]`.
+
 ### Intervals and State Transitions
-If a state transition during an interval, the compute state of an object during
-that interval may have conflicting labels (say a switch being both `on` and
-`off`). Downstream consumers should be aware of this and be able to either
+If a state transition occurs during an interval, the compute state of an object 
+during that interval may have conflicting labels (say a switch being both `on` 
+and `off`). Downstream consumers should be aware of this and be able to either
 negotiate multiple states over an interval or only query at explicit time
 samples.
 
-## Filtering and Selection By Label
+## Filtering and Selection by Label
 For workflows involving selection or filtering by label, queries
 can be combined. For example, "select all wheel prims that are part
 of a car prim" could be modeled by filtering the scene graph by prims
@@ -110,9 +113,10 @@ with direct label `wheel` and whose parent has an inherited label `car`.
 ### `UsdGeom`
 The most common application of semantic labels will be to `Gprim`s and their
 ancestral `Scope`s and `Xform`s.
+
 #### Subsets
 Consumers of labels should consider `GeomSubset`s as valid targets of semantic
-labels as well. For example a `/Human/Face` `Mesh` prim may have a
+labels as well. For example `/Human/Face` `Mesh` prim may have a
 `/Human/Face/LeftEar` and `/Human/Face/RightEar` `GeomSubset`s with `["ear"]`
 labels applied.
 
@@ -125,8 +129,8 @@ no queries which tries to resolve semantics across relationship boundaries. A
 or `corroded`, but the `Gprim` is not `metal` or `corroded` in the context
 of the scene graph.
 
-Once an element of the render product output has been computed (ie. sample,
-pixel, etc.), this distinction no longer need to be maintained and the
+Once an element of the render product output has been computed (i.e. sample,
+pixel, etc.), this distinction no longer needs to be maintained and the
 render product may contain merged sets of labels from materials, geometry,
 and other sources.
 
@@ -135,7 +139,7 @@ multiple material bindings with different purposes bound at different scopes.
 Additionally, scene index filters may remove bindings or edit materials.
 Materials should not be used for general labeling of geometry.
 
-#### Nested materials
+#### Nested Materials
 `Material`s are often nested underneath asset interface prims.
 
 ```
@@ -154,7 +158,7 @@ def Xform "Car" (
 }
 ```
 In the above example, it's worth noting that the `/Car/Materials/Metal` prim
-has inherited labels `car` or `vehicle`, as hierarchical labels apply to the
+has inherited labels `car` and `vehicle`, as hierarchical labels apply to the
 entire hierarchy.
 
 #### Shaders and Node Graphs

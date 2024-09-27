@@ -172,8 +172,8 @@ WRAP_CUSTOM {
     using This = UsdSemanticsLabelsAPI;
     _class
         .def("GetDirectTaxonomies", &This::GetDirectTaxonomies)
-        .def("ComputeInheritedTaxonomies", &This::ComputeInheritedTaxonomies)
         .staticmethod("GetDirectTaxonomies")
+        .def("ComputeInheritedTaxonomies", &This::ComputeInheritedTaxonomies)
         .staticmethod("ComputeInheritedTaxonomies")
         ;
 }

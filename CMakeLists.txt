@@ -2,15 +2,15 @@ set(PXR_PREFIX pxr/usd)
 set(PXR_PACKAGE usdSemantics)
 
 pxr_library(usdSemantics
+    INCLUDE_SCHEMA_FILES
+
     LIBRARIES
         tf
         vt
         usd
 
     PUBLIC_CLASSES
-        labelsAPI
         labelsQuery
-        tokens
 
     PUBLIC_HEADERS
         api.h
@@ -19,18 +19,10 @@ pxr_library(usdSemantics
         moduleDeps.cpp
 
     PYMODULE_CPPFILES
-        module.cpp
-        wrapLabelsAPI.cpp
         wrapLabelsQuery.cpp
-        wrapTokens.cpp
 
     PYMODULE_FILES
         __init__.py
-
-    RESOURCE_FILES
-        plugInfo.json
-        generatedSchema.usda
-        schema.usda:usdSemantics/schema.usda
 
     DOXYGEN_FILES
         overview.md
