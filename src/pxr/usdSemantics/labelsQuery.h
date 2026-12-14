@@ -7,12 +7,12 @@
 #ifndef PXR_USDSEMANTICS_LABELSQUERY_H
 #define PXR_USDSEMANTICS_LABELSQUERY_H
 
-#include "pxr/pxr.h"
+#include <pxr/usdSemantics/pxr.h>
 
-#include "pxr/usd/usdSemantics/labelsAPI.h"
-#include "pxr/usd/usd/timeCode.h"
-#include "pxr/base/gf/interval.h"
-#include "pxr/base/tf/token.h"
+#include <pxr/usdSemantics/labelsAPI.h>
+#include <pxr/usd/timeCode.h>
+#include <pxr/gf/interval.h>
+#include <pxr/tf/token.h>
 
 #include <shared_mutex>
 #include <set>
@@ -20,7 +20,7 @@
 #include <variant>
 
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDSEMANTICS_NAMESPACE_OPEN_SCOPE
 
 /// The `UsdSemanticsLabelsQuery` can be used to query a prim's
 /// labels for a specified taxonomy and time from the `UsdSemanticsLabelsAPI`.
@@ -124,6 +124,6 @@ private:
     mutable std::unordered_map<SdfPath, _UnorderedTokenSet, TfHash> _cachedLabels;
 };
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDSEMANTICS_NAMESPACE_CLOSE_SCOPE
 
 #endif

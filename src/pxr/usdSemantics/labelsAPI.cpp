@@ -4,14 +4,14 @@
 // Licensed under the terms set forth in the LICENSE.txt file available at
 // https://openusd.org/license.
 //
-#include "pxr/usd/usdSemantics/labelsAPI.h"
-#include "pxr/usd/usd/schemaRegistry.h"
-#include "pxr/usd/usd/typed.h"
+#include <pxr/usdSemantics/labelsAPI.h>
+#include <pxr/usd/schemaRegistry.h>
+#include <pxr/usd/typed.h>
 
-#include "pxr/usd/sdf/types.h"
-#include "pxr/usd/sdf/assetPath.h"
+#include <pxr/sdf/types.h>
+#include <pxr/sdf/assetPath.h>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDSEMANTICS_NAMESPACE_OPEN_SCOPE
 
 // Register the schema with the TfType system.
 TF_REGISTRY_FUNCTION(TfType)
@@ -234,20 +234,20 @@ UsdSemanticsLabelsAPI::GetSchemaAttributeNames(
     return result;
 }
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDSEMANTICS_NAMESPACE_CLOSE_SCOPE
 
 // ===================================================================== //
 // Feel free to add custom code below this line. It will be preserved by
 // the code generator.
 //
 // Just remember to wrap code in the appropriate delimiters:
-// 'PXR_NAMESPACE_OPEN_SCOPE', 'PXR_NAMESPACE_CLOSE_SCOPE'.
+// 'USDSEMANTICS_NAMESPACE_OPEN_SCOPE', 'USDSEMANTICS_NAMESPACE_CLOSE_SCOPE'.
 // ===================================================================== //
 // --(BEGIN CUSTOM CODE)--
 
-#include "pxr/usd/usd/common.h"
+#include <pxr/usd/common.h>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDSEMANTICS_NAMESPACE_OPEN_SCOPE
 
 std::vector<TfToken>
 UsdSemanticsLabelsAPI::GetDirectTaxonomies(const UsdPrim& prim)
@@ -282,4 +282,4 @@ UsdSemanticsLabelsAPI::ComputeInheritedTaxonomies(const UsdPrim& prim)
     return result;
 }
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDSEMANTICS_NAMESPACE_CLOSE_SCOPE

@@ -4,15 +4,15 @@
 // Licensed under the terms set forth in the LICENSE.txt file available at
 // https://openusd.org/license.
 //
-#include "pxr/pxr.h"
-#include "pxr/base/tf/pySignatureExt.h" // wrap lvalue-ref-qualified mem fns.
-#include "pxr/usd/usdSemantics/labelsQuery.h"
+#include <pxr/usdSemantics/pxr.h>
+#include <pxr/tf/pySignatureExt.h> // wrap lvalue-ref-qualified mem fns.
+#include <pxr/usdSemantics/labelsQuery.h>
 
-#include "pxr/external/boost/python/class.hpp"
-#include "pxr/external/boost/python/copy_const_reference.hpp"
-#include "pxr/external/boost/python/noncopyable.hpp"
+#include <pxr/boost/python/class.hpp>
+#include <pxr/boost/python/copy_const_reference.hpp>
+#include <pxr/boost/python/noncopyable.hpp>
 
-PXR_NAMESPACE_USING_DIRECTIVE
+USDSEMANTICS_NAMESPACE_USING_DIRECTIVE
 
 using namespace pxr_boost::python;
 

@@ -1,0 +1,51 @@
+// Copyright 2016 Pixar
+//
+// Licensed under the terms set forth in the LICENSE.txt file available at
+// https://openusd.org/license.
+//
+
+#ifndef PXR_USDSEMANTICS_H
+#define PXR_USDSEMANTICS_H
+
+#include <pxr/tf/pxr.h>
+#include <pxr/vt/pxr.h>
+#include <pxr/usd/pxr.h>
+
+#ifdef PXR_PYTHON_SUPPORT_ENABLED
+#include <pxr/boost/python/common.hpp>
+#endif
+
+#define USDSEMANTICS_MAJOR_VERSION @PROJECT_VERSION_MAJOR@
+#define USDSEMANTICS_MINOR_VERSION @PROJECT_VERSION_MINOR@
+#define USDSEMANTICS_PATCH_VERSION @PROJECT_VERSION_PATCH@
+
+#define USDSEMANTICS_VERSION (USDSEMANTICS_MAJOR_VERSION * 10000 \
+                            + USDSEMANTICS_MINOR_VERSION * 100   \
+                            + USDSEMANTICS_PATCH_VERSION)
+
+#define PXR_NS pxr
+#define USDSEMANTICS_INTERNAL_NS pxrInternal_v@PROJECT_VERSION_MAJOR@_@PROJECT_VERSION_MINOR@_@PROJECT_VERSION_PATCH@__pxrReserved__
+#define PXR_NS_GLOBAL ::PXR_NS
+
+namespace USDSEMANTICS_INTERNAL_NS { }
+
+namespace PXR_NS {
+    using namespace USDSEMANTICS_INTERNAL_NS;
+}
+
+// Import direct dependencies into usdSemantics's internal namespace.
+// This keeps resolution correct if package versions ever drift.
+namespace USDSEMANTICS_INTERNAL_NS {
+    using namespace TF_INTERNAL_NS;
+    using namespace VT_INTERNAL_NS;
+    using namespace USD_INTERNAL_NS;
+#ifdef PXR_PYTHON_SUPPORT_ENABLED
+    using namespace BOOST_INTERNAL_NS;
+#endif
+}
+
+#define USDSEMANTICS_NAMESPACE_OPEN_SCOPE   namespace USDSEMANTICS_INTERNAL_NS {
+#define USDSEMANTICS_NAMESPACE_CLOSE_SCOPE  }
+#define USDSEMANTICS_NAMESPACE_USING_DIRECTIVE using namespace PXR_NS;
+
+#endif // PXR_USDSEMANTICS_H

@@ -16,13 +16,13 @@
 // 
 // XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
-#include "pxr/pxr.h"
-#include "pxr/usd/usdSemantics/api.h"
-#include "pxr/base/tf/staticData.h"
-#include "pxr/base/tf/token.h"
+#include <pxr/usdSemantics/pxr.h>
+#include <pxr/usdSemantics/api.h>
+#include <pxr/tf/staticData.h>
+#include <pxr/tf/token.h>
 #include <vector>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDSEMANTICS_NAMESPACE_OPEN_SCOPE
 
 
 /// \class UsdSemanticsTokensType
@@ -67,6 +67,6 @@ struct UsdSemanticsTokensType {
 /// for use in all public USD API.  \sa UsdSemanticsTokensType
 extern USDSEMANTICS_API TfStaticData<UsdSemanticsTokensType> UsdSemanticsTokens;
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDSEMANTICS_NAMESPACE_CLOSE_SCOPE
 
 #endif

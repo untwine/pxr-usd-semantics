@@ -4,11 +4,11 @@
 // Licensed under the terms set forth in the LICENSE.txt file available at
 // https://openusd.org/license.
 //
-#include "pxr/usd/usdSemantics/labelsQuery.h"
+#include <pxr/usdSemantics/labelsQuery.h>
 
 #include <mutex>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDSEMANTICS_NAMESPACE_OPEN_SCOPE
 
 UsdSemanticsLabelsQuery::UsdSemanticsLabelsQuery(const TfToken& taxonomy,
                                                  UsdTimeCode timeCode) :
@@ -227,4 +227,4 @@ UsdSemanticsLabelsQuery::HasInheritedLabel(const UsdPrim& prim,
     });
 }
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDSEMANTICS_NAMESPACE_CLOSE_SCOPE

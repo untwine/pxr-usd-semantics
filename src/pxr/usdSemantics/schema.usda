@@ -9,7 +9,7 @@
 over "GLOBAL" (
     customData = {
         string libraryName = "usdSemantics"
-        string libraryPath = "pxr/usd/usdSemantics"
+        string libraryPath = "pxr/usdSemantics"
     }
 ) {
 }

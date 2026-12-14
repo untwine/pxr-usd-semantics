@@ -9,23 +9,23 @@
 
 /// \file usdSemantics/labelsAPI.h
 
-#include "pxr/pxr.h"
-#include "pxr/usd/usdSemantics/api.h"
-#include "pxr/usd/usd/apiSchemaBase.h"
-#include "pxr/usd/usd/prim.h"
-#include "pxr/usd/usd/stage.h"
-#include "pxr/usd/usdSemantics/tokens.h"
+#include <pxr/usdSemantics/pxr.h>
+#include <pxr/usdSemantics/api.h>
+#include <pxr/usd/apiSchemaBase.h>
+#include <pxr/usd/prim.h>
+#include <pxr/usd/stage.h>
+#include <pxr/usdSemantics/tokens.h>
 
-#include "pxr/base/vt/value.h"
+#include <pxr/vt/value.h>
 
-#include "pxr/base/gf/vec3d.h"
-#include "pxr/base/gf/vec3f.h"
-#include "pxr/base/gf/matrix4d.h"
+#include <pxr/gf/vec3d.h>
+#include <pxr/gf/vec3f.h>
+#include <pxr/gf/matrix4d.h>
 
-#include "pxr/base/tf/token.h"
-#include "pxr/base/tf/type.h"
+#include <pxr/tf/token.h>
+#include <pxr/tf/type.h>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDSEMANTICS_NAMESPACE_OPEN_SCOPE
 
 class SdfAssetPath;
 
@@ -232,7 +232,7 @@ public:
     //
     // Just remember to: 
     //  - Close the class declaration with }; 
-    //  - Close the namespace with PXR_NAMESPACE_CLOSE_SCOPE
+    //  - Close the namespace with USDSEMANTICS_NAMESPACE_CLOSE_SCOPE
     //  - Close the include guard with #endif
     // ===================================================================== //
     // --(BEGIN CUSTOM CODE)--
@@ -259,6 +259,6 @@ public:
         const UsdPrim& prim);
 };
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDSEMANTICS_NAMESPACE_CLOSE_SCOPE
 
 #endif
